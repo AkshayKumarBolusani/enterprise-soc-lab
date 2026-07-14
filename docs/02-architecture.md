@@ -5,24 +5,33 @@ Enterprise SOC Lab uses a compact multi-host design so the detection pipeline st
 ## High-Level Design
 
 ```mermaid
-flowchart TB
-    kali[Kali Linux<br/>(Attacker)]
-    recon[Nmap / Hydra / Recon]
-    ubuntu[Ubuntu Server<br/>(Target)]
-    suricata[Suricata IDS]
-    agent1[Wazuh Agent]
-    manager[Wazuh Manager<br/>(Docker)]
-    indexer[OpenSearch Indexer]
-    dashboard[Wazuh Dashboard]
-    windows[Windows 11<br/>(Wazuh Agent + Sysmon)]
+flowchart LR
+    kali["Kali Linux (Attacker)"]
+    ubuntu["Ubuntu Server"]
+    windows["Windows 11"]
 
-    kali --> recon --> ubuntu
+    suricata["Suricata IDS"]
+    ubuntuAgent["Wazuh Agent"]
+    windowsAgent["Wazuh Agent + Sysmon"]
+
+    manager["Wazuh Manager"]
+    indexer["OpenSearch Indexer"]
+    dashboard["Wazuh Dashboard"]
+
+    kali --> ubuntu
+    kali --> windows
+
+    ubuntu --> ubuntuAgent
     ubuntu --> suricata
-    ubuntu --> agent1
-    windows --> dashboard
+
+    ubuntuAgent --> manager
     suricata --> manager
-    agent1 --> manager
-    manager --> indexer --> dashboard
+
+    windows --> windowsAgent
+    windowsAgent --> manager
+
+    manager --> indexer
+    dashboard --> indexer
 
     classDef attack fill:#111827,stroke:#f59e0b,color:#ffffff,stroke-width:2px;
     classDef target fill:#1f2937,stroke:#60a5fa,color:#ffffff,stroke-width:2px;
@@ -32,11 +41,10 @@ flowchart TB
 
     class kali attack;
     class ubuntu target;
-    class suricata,agent1 security;
+    class windows target;
+    class suricata,ubuntuAgent,windowsAgent security;
     class manager,indexer core;
     class dashboard display;
-    class windows target;
-    class recon attack;
 ```
 
 ## Design Goals

@@ -39,18 +39,17 @@ README -> Architecture -> Installation -> Lab Setup -> Attack Simulations -> Thr
 
 ```mermaid
 flowchart TB
-	Kali[Kali Linux<br/>(Attacker)]
+	Kali["Kali Linux (Attacker)"]
+	Ubuntu["Ubuntu Server"]
+	Windows["Windows 11"]
 
-	Ubuntu[Ubuntu Server]
-	Windows[Windows 11]
+	Suricata["Suricata IDS"]
+	UbuntuAgent["Wazuh Agent"]
+	WindowsAgent["Wazuh Agent + Sysmon"]
 
-	Suricata[Suricata IDS]
-	UbuntuAgent[Wazuh Agent]
-	WindowsAgent[Wazuh Agent + Sysmon]
-
-	Manager[Wazuh Manager]
-	Indexer[OpenSearch Indexer]
-	Dashboard[Wazuh Dashboard]
+	Manager["Wazuh Manager"]
+	Indexer["OpenSearch Indexer"]
+	Dashboard["Wazuh Dashboard"]
 
 	Kali --> Ubuntu
 	Kali --> Windows
